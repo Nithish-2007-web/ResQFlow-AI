@@ -1,0 +1,15 @@
+node_modules/
+dist/
+lib/
+.env
+.env.local
+functions/.env
+functions/.env.local
+functions/.local-db.json
+frontend/.env
+frontend/.env.local
+.firebase/
+firebase-debug.log
+firestore-debug.log
+*.log
+coverage/

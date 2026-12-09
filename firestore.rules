@@ -1,0 +1,53 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public read access for the command center dashboard in demo/hackathon mode.
+    // All safety-critical writes (inventory reservation, approval, dispatch) are
+    // performed exclusively by Cloud Functions using the Firebase Admin SDK.
+    match /disasters/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /warehouses/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /vehicles/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /requests/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /orders/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /agentRuns/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /deliveries/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /alerts/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /meta/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
